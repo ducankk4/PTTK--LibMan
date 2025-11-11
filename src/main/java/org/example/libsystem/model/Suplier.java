@@ -16,6 +16,14 @@ public class Suplier {
         this.address = address;
         this.description = description;
     }
+    public Suplier( String name, String email, String phone, String address, String description){
+        this.id = id;
+        this.name = name;
+        this.email = email;
+        this.phone = phone;
+        this.address = address;
+        this.description = description;
+    }
 
     public int getId() {
         return id;

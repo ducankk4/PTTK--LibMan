@@ -11,11 +11,14 @@ package org.example.libsystem.dao;
 import org.example.libsystem.model.Document;
 
 import javax.print.Doc;
+import java.sql.Date;
 import java.sql.SQLException;
+import java.time.LocalDate;
 import java.util.*;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.sql.Date;
 
 public class DocumentDAO extends DAO{
     
@@ -82,6 +85,26 @@ public class DocumentDAO extends DAO{
             ps.setInt(1, number);
             ps.setInt(2,documentID);
             ps.executeUpdate();
+
+        }catch (SQLException e){
+            e.printStackTrace();
+            throw e;
+        }
+    }
+    public void addDocument(Document doc) throws SQLException{
+        String sql = "INSERT INTO tblDocument (name, author, publisher, number, type, price, publishDate) VALUES (?,?,?,?,?,?,?)";
+        try{
+            Connection con = getConnection();
+            PreparedStatement ps = con.prepareStatement(sql);
+            ps.setString(1,doc.getName());
+            ps.setString(2,doc.getAuthor());
+            ps.setString(3,doc.getPublisher());
+            ps.setInt(4,doc.getNumber());
+            ps.setString(5,doc.getType());
+            ps.setDouble(6,doc.getPrice());
+            LocalDate local = doc.getPublishDate();
+            Date date = Date.valueOf(local);
+            ps.setDate(7,date);
 
         }catch (SQLException e){
             e.printStackTrace();

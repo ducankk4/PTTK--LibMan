@@ -1,7 +1,7 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <html>
 <head>
-    <title>Thêm mới nhà cung cấp</title>
+    <title>Thêm mới tài liệu</title>
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -28,23 +28,18 @@
             align-items: center;
         }
         label {
-            width: 100px;
+            width: 120px;
             font-weight: bold;
             margin-right: 10px;
             text-align: right;
         }
         input[type="text"],
-        input[type="email"],
-        textarea {
+        input[type="number"] {
             width: 250px;
             padding: 8px;
             border: 1px solid #ddd;
             border-radius: 4px;
             font-size: 14px;
-        }
-        textarea {
-            height: 60px;
-            resize: vertical;
         }
         .buttons {
             display: flex;
@@ -74,32 +69,42 @@
 </head>
 <body>
 <div class="container">
-    <h2>Thêm mới nhà cung cấp</h2>
+    <h2>Thêm mới tài liệu</h2>
 
     <form action="addDoc" method="post">
         <div class="form-group">
-            <label for="name">Tên</label>
+            <label for="name">Tên tài liệu</label>
             <input type="text" id="name" name="name" required />
         </div>
 
         <div class="form-group">
-            <label for="email">Email</label>
-            <input type="email" id="email" name="email" required />
+            <label for="author">Tác giả</label>
+            <input type="text" id="author" name="author" required />
         </div>
 
         <div class="form-group">
-            <label for="phone">Điện thoại</label>
-            <input type="text" id="phone" name="phone" required />
+            <label for="publisher">Nhà xuất bản</label>
+            <input type="text" id="publisher" name="publisher" required />
         </div>
 
         <div class="form-group">
-            <label for="address">Địa chỉ</label>
-            <input type="text" id="address" name="address" required />
+            <label for="publishDate">Ngày xuất bản</label>
+            <input type="date" id="publishDate" name="publishDate" required />
         </div>
 
         <div class="form-group">
-            <label for="description">Mô tả</label>
-            <textarea id="description" name="description"></textarea>
+            <label for="type">Thể loại</label>
+            <input type="text" id="type" name="type" required />
+        </div>
+
+        <div class="form-group">
+            <label for="price">Giá (VNĐ)</label>
+            <input type="number" id="price" name="price" min="0" step="0.01" required />
+        </div>
+
+        <div class="form-group">
+            <label for="number">Số lượng</label>
+            <input type="number" id="number" name="number" min="0" required />
         </div>
 
         <div class="buttons">
@@ -108,5 +113,6 @@
         </div>
     </form>
 </div>
+
 </body>
 </html>
